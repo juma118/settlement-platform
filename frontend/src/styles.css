@@ -1,0 +1,221 @@
+:root {
+  --bg: #0f172a;
+  --surface: #1e293b;
+  --surface-2: #273449;
+  --border: #334155;
+  --text: #e2e8f0;
+  --muted: #94a3b8;
+  --primary: #6366f1;
+  --primary-hover: #4f46e5;
+  --success: #22c55e;
+  --warning: #f59e0b;
+  --danger: #ef4444;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+a { color: var(--primary); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+.container { max-width: 1100px; margin: 0 auto; padding: 1.5rem; }
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1.25rem;
+  margin-bottom: 1rem;
+}
+
+.btn {
+  background: var(--primary);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 0.55rem 1rem;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.btn:hover { background: var(--primary-hover); }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; }
+.btn.secondary { background: var(--surface-2); border: 1px solid var(--border); }
+.btn.small { padding: 0.3rem 0.6rem; font-size: 0.8rem; }
+
+input, select, textarea {
+  width: 100%;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--text);
+  padding: 0.55rem 0.7rem;
+  font-size: 0.9rem;
+}
+label { display: block; font-size: 0.8rem; color: var(--muted); margin: 0.6rem 0 0.25rem; }
+
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: left; padding: 0.6rem 0.75rem; border-bottom: 1px solid var(--border); font-size: 0.9rem; }
+th { color: var(--muted); font-weight: 600; }
+
+.badge {
+  display: inline-block;
+  padding: 0.15rem 0.55rem;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+}
+.badge.available, .badge.completed, .badge.verified { color: var(--success); border-color: var(--success); }
+.badge.pending, .badge.draft, .badge.verification, .badge.payment, .badge.settlement { color: var(--warning); border-color: var(--warning); }
+.badge.sold, .badge.cancelled, .badge.rejected { color: var(--danger); border-color: var(--danger); }
+
+.error { color: var(--danger); font-size: 0.85rem; margin-top: 0.5rem; }
+.muted { color: var(--muted); }
+.row { display: flex; gap: 1rem; flex-wrap: wrap; align-items: center; }
+.spacer { flex: 1; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1rem; }
+
+/* ---------- Animations ---------- */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.94); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes toastIn {
+  from { opacity: 0; transform: translateX(120%); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes toastOut {
+  from { opacity: 1; transform: none; }
+  to   { opacity: 0; transform: translateX(120%); }
+}
+
+/* Page content fades up on navigation */
+main.container { animation: fadeInUp 0.35s cubic-bezier(0.16, 1, 0.3, 1) both; }
+
+/* Cards animate in, with a gentle hover lift */
+.card { animation: fadeInUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) both; transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease; }
+.card:hover { transform: translateY(-3px); box-shadow: 0 12px 30px rgba(0, 0, 0, 0.28); border-color: var(--primary); }
+
+/* Staggered entrance for grid cards and table rows */
+.fx-stagger > * { animation: fadeInUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.fx-stagger > *:nth-child(1) { animation-delay: 0.04s; }
+.fx-stagger > *:nth-child(2) { animation-delay: 0.08s; }
+.fx-stagger > *:nth-child(3) { animation-delay: 0.12s; }
+.fx-stagger > *:nth-child(4) { animation-delay: 0.16s; }
+.fx-stagger > *:nth-child(5) { animation-delay: 0.20s; }
+.fx-stagger > *:nth-child(6) { animation-delay: 0.24s; }
+.fx-stagger > *:nth-child(n + 7) { animation-delay: 0.28s; }
+
+.btn { transition: background 0.15s, transform 0.1s; }
+.btn:active:not(:disabled) { transform: scale(0.96); }
+
+/* ---------- Toast popups ---------- */
+.toast-stack {
+  position: fixed;
+  top: 1rem;
+  right: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  z-index: 1000;
+  pointer-events: none;
+}
+.toast {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-width: 240px;
+  max-width: 360px;
+  padding: 0.7rem 0.9rem;
+  border-radius: 10px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-left-width: 4px;
+  box-shadow: 0 10px 34px rgba(0, 0, 0, 0.4);
+  font-size: 0.88rem;
+  cursor: pointer;
+  animation: toastIn 0.32s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.toast.leaving { animation: toastOut 0.25s ease forwards; }
+.toast.success { border-left-color: var(--success); }
+.toast.error { border-left-color: var(--danger); }
+.toast.info { border-left-color: var(--primary); }
+.toast .toast-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: #fff;
+  flex-shrink: 0;
+}
+.toast.success .toast-icon { background: var(--success); }
+.toast.error .toast-icon { background: var(--danger); }
+.toast.info .toast-icon { background: var(--primary); }
+
+/* ---------- Modal popup ---------- */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(2, 6, 23, 0.66);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  z-index: 1100;
+  animation: fadeIn 0.2s ease both;
+}
+.modal-backdrop.closing { animation: fadeIn 0.2s ease reverse forwards; }
+.modal {
+  position: relative;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 1.4rem;
+  width: 100%;
+  max-width: 520px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+  animation: scaleIn 0.24s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.modal.closing { animation: scaleIn 0.2s ease reverse forwards; }
+.modal-close {
+  position: absolute;
+  top: 0.7rem;
+  right: 0.7rem;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  color: var(--muted);
+  border-radius: 8px;
+  width: 30px;
+  height: 30px;
+  cursor: pointer;
+  transition: color 0.15s, border-color 0.15s;
+}
+.modal-close:hover { color: var(--text); border-color: var(--primary); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, .card, main.container, .fx-stagger > *, .toast, .modal, .modal-backdrop {
+    animation: none !important;
+    transition: none !important;
+  }
+}

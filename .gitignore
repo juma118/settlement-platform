@@ -1,0 +1,24 @@
+docs/*.md
+
+# ---- .NET ----
+[Bb]in/
+[Oo]bj/
+*.user
+*.suo
+.vs/
+*.db
+*.db-shm
+*.db-wal
+
+# ---- Node / Angular ----
+node_modules/
+frontend/node_modules/
+dist/
+.angular/
+npm-debug.log*
+
+# ---- Editor / OS ----
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
