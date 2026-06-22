@@ -1,0 +1,22 @@
+<header class="app-header">
+  <div class="container row app-header-bar">
+    <strong class="brand">🏢 Settlement Platform</strong>
+    <nav class="row app-nav">
+      <a routerLink="/properties" routerLinkActive="active">Properties</a>
+      @if (auth.isAuthenticated()) {
+        <a routerLink="/transactions" routerLinkActive="active">Transactions</a>
+      }
+    </nav>
+    <span class="spacer"></span>
+    @if (auth.isAuthenticated()) {
+      <span class="muted">{{ auth.user()?.fullName }} · <span class="badge">{{ auth.user()?.role }}</span></span>
+      <button class="btn small secondary" (click)="logout()">Logout</button>
+    } @else {
+      <a routerLink="/login" class="btn small">Sign in</a>
+    }
+  </div>
+</header>
+<main class="container">
+  <router-outlet />
+</main>
+<app-toast />

@@ -1,0 +1,46 @@
+.flush {
+  margin: 0;
+}
+
+.subtitle {
+  margin: 0.5rem 0 0;
+}
+
+.party-row {
+  margin-top: 0.5rem;
+  gap: 1.5rem;
+}
+
+.stage-actions {
+  margin-top: 0.6rem;
+}
+
+.history-table {
+  margin-top: 0.6rem;
+}
+
+.flush-bottom {
+  margin-bottom: 0;
+}
+
+.hint {
+  margin: 0.6rem 0 0;
+  font-size: 0.85rem;
+}
+
+/* Projected into <app-modal> — encapsulation keeps these scoped to this component. */
+.summary-text {
+  margin: 0 0 0.8rem;
+}
+
+.insights-title {
+  font-size: 0.85rem;
+}
+
+.insights-list {
+  margin: 0.4rem 0;
+}
+
+.provider {
+  font-size: 0.75rem;
+}

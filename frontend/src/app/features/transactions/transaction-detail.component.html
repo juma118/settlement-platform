@@ -1,0 +1,82 @@
+<a routerLink="/transactions" class="muted">← Back to transactions</a>
+
+@if (error()) { <p class="error">{{ error() }}</p> }
+
+@if (tx(); as t) {
+  <div class="card">
+    <div class="row">
+      <h2 class="flush">{{ t.referenceCode }}</h2>
+      <span class="badge {{ t.stage.toLowerCase() }}">{{ t.stage }}</span>
+      <span class="spacer"></span>
+      <strong>{{ t.amount | currency:'USD':'symbol':'1.0-0' }}</strong>
+    </div>
+    <p class="muted subtitle">{{ t.propertyTitle }}</p>
+    <div class="row party-row">
+      <span><span class="muted">Buyer:</span> {{ t.buyerName }}</span>
+      <span><span class="muted">Seller:</span> {{ t.sellerName }}</span>
+      @if (t.agentName) { <span><span class="muted">Agent:</span> {{ t.agentName }}</span> }
+    </div>
+  </div>
+
+  <!-- Lifecycle controls -->
+  @if (canAdvance() && t.allowedNextStages.length) {
+    <div class="card">
+      <strong>Advance stage</strong>
+      <div class="row stage-actions">
+        @for (s of t.allowedNextStages; track s) {
+          <button class="btn small" [disabled]="busy()" (click)="advance(t.id, s)">→ {{ s }}</button>
+        }
+      </div>
+    </div>
+  }
+
+  <!-- Stage history -->
+  <div class="card">
+    <strong>Lifecycle history</strong>
+    @if (t.history.length) {
+      <table class="history-table">
+        <thead><tr><th>Transition</th><th>By</th><th>Comment</th><th>When</th></tr></thead>
+        <tbody>
+          @for (h of t.history; track $index) {
+            <tr>
+              <td>{{ h.fromStage }} → {{ h.toStage }}</td>
+              <td>{{ h.changedBy }}</td>
+              <td class="muted">{{ h.comment || '—' }}</td>
+              <td class="muted">{{ h.changedAt | date:'short' }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    } @else {
+      <p class="muted flush-bottom">No transitions recorded yet.</p>
+    }
+  </div>
+
+  <!-- AI summary -->
+  <div class="card">
+    <div class="row">
+      <strong>🤖 AI summary</strong>
+      <span class="spacer"></span>
+      <button class="btn small secondary" [disabled]="busy()" (click)="summarize(t.id)">
+        {{ busy() ? 'Generating…' : 'Generate' }}
+      </button>
+    </div>
+    <p class="muted hint">
+      Generates a narrative summary and key insights in a popup.
+    </p>
+  </div>
+} @else if (!error()) {
+  <p class="muted">Loading…</p>
+}
+
+<!-- AI summary popup -->
+@if (showSummary() && summary(); as s) {
+  <app-modal title="🤖 AI Transaction Summary" (close)="showSummary.set(false)">
+    <p class="summary-text">{{ s.summary }}</p>
+    <strong class="insights-title">Key insights</strong>
+    <ul class="insights-list">
+      @for (i of s.keyInsights; track $index) { <li>{{ i }}</li> }
+    </ul>
+    <span class="muted provider">Provider: {{ s.provider }}</span>
+  </app-modal>
+}

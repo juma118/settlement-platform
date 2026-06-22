@@ -1,0 +1,35 @@
+<div class="row toolbar">
+  <h2 class="flush">Properties</h2>
+  <span class="spacer"></span>
+  <input class="city-filter" [(ngModel)]="city" (keyup.enter)="load()" placeholder="Filter by city…" />
+  <button class="btn small secondary" (click)="load()">Filter</button>
+</div>
+
+@if (loading()) { <p class="muted">Loading…</p> }
+@if (error()) { <p class="error">{{ error() }}</p> }
+
+<div class="grid fx-stagger">
+  @for (p of properties(); track p.id) {
+    <div class="card">
+      <div class="row">
+        <strong>{{ p.title }}</strong>
+        <span class="spacer"></span>
+        <span class="badge {{ p.status.toLowerCase() }}">{{ p.status }}</span>
+      </div>
+      <p class="muted address">{{ p.address }}, {{ p.city }}</p>
+      @if (p.description) { <p class="description">{{ p.description }}</p> }
+      <div class="row price-row">
+        <strong>{{ p.price | currency:'USD':'symbol':'1.0-0' }}</strong>
+        <span class="spacer"></span>
+        <span class="muted owner">Listed by {{ p.ownerName }}</span>
+      </div>
+      @if (canBuy() && p.status === 'Available') {
+        <button class="btn small buy-btn" (click)="startTransaction(p)">
+          Start transaction
+        </button>
+      }
+    </div>
+  } @empty {
+    <p class="muted">No properties found.</p>
+  }
+</div>
