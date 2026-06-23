@@ -3,80 +3,78 @@
 @if (error()) { <p class="error">{{ error() }}</p> }
 
 @if (tx(); as t) {
-  <div class="card">
-    <div class="row">
-      <h2 class="flush">{{ t.referenceCode }}</h2>
-      <span class="badge {{ t.stage.toLowerCase() }}">{{ t.stage }}</span>
-      <span class="spacer"></span>
-      <strong>{{ t.amount | currency:'USD':'symbol':'1.0-0' }}</strong>
-    </div>
-    <p class="muted subtitle">{{ t.propertyTitle }}</p>
-    <div class="row party-row">
-      <span><span class="muted">Buyer:</span> {{ t.buyerName }}</span>
-      <span><span class="muted">Seller:</span> {{ t.sellerName }}</span>
-      @if (t.agentName) { <span><span class="muted">Agent:</span> {{ t.agentName }}</span> }
-    </div>
-  </div>
-
-  <!-- Lifecycle controls -->
-  @if (canAdvance() && t.allowedNextStages.length) {
-    <div class="card">
-      <strong>Advance stage</strong>
-      <div class="row stage-actions">
-        @for (s of t.allowedNextStages; track s) {
-          <button class="btn small" [disabled]="busy()" (click)="advance(t.id, s)">→ {{ s }}</button>
-        }
+  <mat-card class="mt-3">
+    <mat-card-content>
+      <div class="flex items-center gap-3">
+        <h2 class="m-0">{{ t.referenceCode }}</h2>
+        <mat-chip [class]="'stage-' + t.stage.toLowerCase()" highlighted>{{ t.stage }}</mat-chip>
+        <span class="flex-1"></span>
+        <strong>{{ t.amount | currency:'USD':'symbol':'1.0-0' }}</strong>
       </div>
-    </div>
+      <p class="muted mt-2 mb-0">{{ t.propertyTitle }}</p>
+      <div class="flex flex-wrap gap-6 mt-2">
+        <span><span class="muted">Buyer:</span> {{ t.buyerName }}</span>
+        <span><span class="muted">Seller:</span> {{ t.sellerName }}</span>
+        @if (t.agentName) { <span><span class="muted">Agent:</span> {{ t.agentName }}</span> }
+      </div>
+    </mat-card-content>
+  </mat-card>
+
+  @if (canAdvance() && t.allowedNextStages.length) {
+    <mat-card class="mt-3">
+      <mat-card-content>
+        <strong>Advance stage</strong>
+        <div class="flex flex-wrap gap-2 mt-2">
+          @for (s of t.allowedNextStages; track s) {
+            <button mat-flat-button color="primary" [disabled]="busy()" (click)="advance(t.id, s)">→ {{ s }}</button>
+          }
+        </div>
+      </mat-card-content>
+    </mat-card>
   }
 
-  <!-- Stage history -->
-  <div class="card">
-    <strong>Lifecycle history</strong>
-    @if (t.history.length) {
-      <table class="history-table">
-        <thead><tr><th>Transition</th><th>By</th><th>Comment</th><th>When</th></tr></thead>
-        <tbody>
-          @for (h of t.history; track $index) {
-            <tr>
-              <td>{{ h.fromStage }} → {{ h.toStage }}</td>
-              <td>{{ h.changedBy }}</td>
-              <td class="muted">{{ h.comment || '—' }}</td>
-              <td class="muted">{{ h.changedAt | date:'short' }}</td>
-            </tr>
-          }
-        </tbody>
-      </table>
-    } @else {
-      <p class="muted flush-bottom">No transitions recorded yet.</p>
-    }
-  </div>
+  <mat-card class="mt-3">
+    <mat-card-content>
+      <strong>Lifecycle history</strong>
+      @if (t.history.length) {
+        <table mat-table [dataSource]="t.history" class="w-full mt-2">
+          <ng-container matColumnDef="transition">
+            <th mat-header-cell *matHeaderCellDef>Transition</th>
+            <td mat-cell *matCellDef="let h">{{ h.fromStage }} → {{ h.toStage }}</td>
+          </ng-container>
+          <ng-container matColumnDef="by">
+            <th mat-header-cell *matHeaderCellDef>By</th>
+            <td mat-cell *matCellDef="let h">{{ h.changedBy }}</td>
+          </ng-container>
+          <ng-container matColumnDef="comment">
+            <th mat-header-cell *matHeaderCellDef>Comment</th>
+            <td mat-cell *matCellDef="let h" class="muted">{{ h.comment || '—' }}</td>
+          </ng-container>
+          <ng-container matColumnDef="when">
+            <th mat-header-cell *matHeaderCellDef>When</th>
+            <td mat-cell *matCellDef="let h" class="muted">{{ h.changedAt | date:'short' }}</td>
+          </ng-container>
+          <tr mat-header-row *matHeaderRowDef="historyColumns"></tr>
+          <tr mat-row *matRowDef="let row; columns: historyColumns"></tr>
+        </table>
+      } @else {
+        <p class="muted mb-0">No transitions recorded yet.</p>
+      }
+    </mat-card-content>
+  </mat-card>
 
-  <!-- AI summary -->
-  <div class="card">
-    <div class="row">
-      <strong>🤖 AI summary</strong>
-      <span class="spacer"></span>
-      <button class="btn small secondary" [disabled]="busy()" (click)="summarize(t.id)">
-        {{ busy() ? 'Generating…' : 'Generate' }}
-      </button>
-    </div>
-    <p class="muted hint">
-      Generates a narrative summary and key insights in a popup.
-    </p>
-  </div>
+  <mat-card class="mt-3">
+    <mat-card-content>
+      <div class="flex items-center">
+        <strong>🤖 AI summary</strong>
+        <span class="flex-1"></span>
+        <button mat-stroked-button [disabled]="busy()" (click)="summarize(t.id)">
+          {{ busy() ? 'Generating…' : 'Generate' }}
+        </button>
+      </div>
+      <p class="muted mt-2 mb-0 text-sm">Generates a narrative summary and key insights in a popup.</p>
+    </mat-card-content>
+  </mat-card>
 } @else if (!error()) {
   <p class="muted">Loading…</p>
-}
-
-<!-- AI summary popup -->
-@if (showSummary() && summary(); as s) {
-  <app-modal title="🤖 AI Transaction Summary" (close)="showSummary.set(false)">
-    <p class="summary-text">{{ s.summary }}</p>
-    <strong class="insights-title">Key insights</strong>
-    <ul class="insights-list">
-      @for (i of s.keyInsights; track $index) { <li>{{ i }}</li> }
-    </ul>
-    <span class="muted provider">Provider: {{ s.provider }}</span>
-  </app-modal>
 }

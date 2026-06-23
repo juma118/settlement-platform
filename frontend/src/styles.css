@@ -1,3 +1,7 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
 :root {
   --bg: #0f172a;
   --surface: #1e293b;
@@ -16,7 +20,7 @@
 
 body {
   margin: 0;
-  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-family: Roboto, system-ui, -apple-system, "Segoe UI", sans-serif;
   background: var(--bg);
   color: var(--text);
 }
@@ -125,96 +129,13 @@ main.container { animation: fadeInUp 0.35s cubic-bezier(0.16, 1, 0.3, 1) both; }
 .btn { transition: background 0.15s, transform 0.1s; }
 .btn:active:not(:disabled) { transform: scale(0.96); }
 
-/* ---------- Toast popups ---------- */
-.toast-stack {
-  position: fixed;
-  top: 1rem;
-  right: 1rem;
-  display: flex;
-  flex-direction: column;
-  gap: 0.6rem;
-  z-index: 1000;
-  pointer-events: none;
-}
-.toast {
-  pointer-events: auto;
-  display: flex;
-  align-items: center;
-  gap: 0.6rem;
-  min-width: 240px;
-  max-width: 360px;
-  padding: 0.7rem 0.9rem;
-  border-radius: 10px;
-  background: var(--surface-2);
-  border: 1px solid var(--border);
-  border-left-width: 4px;
-  box-shadow: 0 10px 34px rgba(0, 0, 0, 0.4);
-  font-size: 0.88rem;
-  cursor: pointer;
-  animation: toastIn 0.32s cubic-bezier(0.16, 1, 0.3, 1) both;
-}
-.toast.leaving { animation: toastOut 0.25s ease forwards; }
-.toast.success { border-left-color: var(--success); }
-.toast.error { border-left-color: var(--danger); }
-.toast.info { border-left-color: var(--primary); }
-.toast .toast-icon {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 20px;
-  height: 20px;
-  border-radius: 50%;
-  font-size: 0.7rem;
-  font-weight: 700;
-  color: #fff;
-  flex-shrink: 0;
-}
-.toast.success .toast-icon { background: var(--success); }
-.toast.error .toast-icon { background: var(--danger); }
-.toast.info .toast-icon { background: var(--primary); }
-
-/* ---------- Modal popup ---------- */
-.modal-backdrop {
-  position: fixed;
-  inset: 0;
-  background: rgba(2, 6, 23, 0.66);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 1rem;
-  z-index: 1100;
-  animation: fadeIn 0.2s ease both;
-}
-.modal-backdrop.closing { animation: fadeIn 0.2s ease reverse forwards; }
-.modal {
-  position: relative;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 14px;
-  padding: 1.4rem;
-  width: 100%;
-  max-width: 520px;
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
-  animation: scaleIn 0.24s cubic-bezier(0.16, 1, 0.3, 1) both;
-}
-.modal.closing { animation: scaleIn 0.2s ease reverse forwards; }
-.modal-close {
-  position: absolute;
-  top: 0.7rem;
-  right: 0.7rem;
-  background: var(--surface-2);
-  border: 1px solid var(--border);
-  color: var(--muted);
-  border-radius: 8px;
-  width: 30px;
-  height: 30px;
-  cursor: pointer;
-  transition: color 0.15s, border-color 0.15s;
-}
-.modal-close:hover { color: var(--text); border-color: var(--primary); }
+/* ---------- Material snackbar (toast) accent colors ---------- */
+.toast-success { --mdc-snackbar-container-color: #14532d; --mat-snack-bar-button-color: #bbf7d0; }
+.toast-error { --mdc-snackbar-container-color: #7f1d1d; --mat-snack-bar-button-color: #fecaca; }
+.toast-info { --mdc-snackbar-container-color: var(--surface-2); --mat-snack-bar-button-color: var(--primary); }
 
 @media (prefers-reduced-motion: reduce) {
-  *, .card, main.container, .fx-stagger > *, .toast, .modal, .modal-backdrop {
+  *, .card, main.container, .fx-stagger > * {
     animation: none !important;
     transition: none !important;
   }

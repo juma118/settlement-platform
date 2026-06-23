@@ -1,25 +1,40 @@
-import { Component, OnInit, signal } from '@angular/core';
+import { Component, OnInit, inject, signal } from '@angular/core';
 import { CurrencyPipe, DatePipe } from '@angular/common';
 import { ActivatedRoute, RouterLink } from '@angular/router';
+import { MatCardModule } from '@angular/material/card';
+import { MatButtonModule } from '@angular/material/button';
+import { MatChipsModule } from '@angular/material/chips';
+import { MatTableModule } from '@angular/material/table';
+import { MatDialog } from '@angular/material/dialog';
 import { ApiService } from '../../core/api.service';
 import { AuthService } from '../../core/auth.service';
 import { ToastService } from '../../core/toast.service';
-import { ModalComponent } from '../../shared/modal.component';
-import { Transaction, TransactionStage, TransactionSummary } from '../../core/models';
+import { SummaryDialogComponent } from '../../shared/summary-dialog.component';
+import { Transaction, TransactionStage } from '../../core/models';
 
 @Component({
   selector: 'app-transaction-detail',
   standalone: true,
-  imports: [CurrencyPipe, DatePipe, RouterLink, ModalComponent],
+  imports: [
+    CurrencyPipe,
+    DatePipe,
+    RouterLink,
+    MatCardModule,
+    MatButtonModule,
+    MatChipsModule,
+    MatTableModule
+  ],
   templateUrl: './transaction-detail.component.html',
   styleUrl: './transaction-detail.component.css'
 })
 export class TransactionDetailComponent implements OnInit {
+  private readonly dialog = inject(MatDialog);
+
   tx = signal<Transaction | null>(null);
-  summary = signal<TransactionSummary | null>(null);
-  showSummary = signal(false);
   error = signal<string | null>(null);
   busy = signal(false);
+
+  readonly historyColumns = ['transition', 'by', 'comment', 'when'];
 
   constructor(
     private route: ActivatedRoute,
@@ -58,9 +73,8 @@ export class TransactionDetailComponent implements OnInit {
     this.busy.set(true);
     this.api.summarize(id).subscribe({
       next: (s) => {
-        this.summary.set(s);
-        this.showSummary.set(true);
         this.busy.set(false);
+        this.dialog.open(SummaryDialogComponent, { data: s, width: '520px' });
       },
       error: (err) => {
         const detail = err?.error?.detail ?? 'Could not generate summary.';

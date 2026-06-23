@@ -1,31 +1,8 @@
-.toolbar {
-  margin-bottom: 1rem;
+.filter-field {
+  width: 220px;
 }
 
-.flush {
-  margin: 0;
-}
-
-.city-filter {
-  max-width: 220px;
-}
-
-.address {
-  margin: 0.4rem 0;
-}
-
-.description {
-  font-size: 0.88rem;
-}
-
-.price-row {
-  margin-top: 0.6rem;
-}
-
-.owner {
-  font-size: 0.8rem;
-}
-
-.buy-btn {
-  margin-top: 0.8rem;
-}
+/* Status chip colors */
+.status-available { --mdc-chip-elevated-container-color: #14532d; }
+.status-pending { --mdc-chip-elevated-container-color: #78350f; }
+.status-sold { --mdc-chip-elevated-container-color: #7f1d1d; }

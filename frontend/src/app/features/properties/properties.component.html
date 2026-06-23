@@ -1,34 +1,41 @@
-<div class="row toolbar">
-  <h2 class="flush">Properties</h2>
-  <span class="spacer"></span>
-  <input class="city-filter" [(ngModel)]="city" (keyup.enter)="load()" placeholder="Filter by city…" />
-  <button class="btn small secondary" (click)="load()">Filter</button>
+<div class="flex items-center gap-3 mb-4">
+  <h2 class="m-0">Properties</h2>
+  <span class="flex-1"></span>
+  <mat-form-field appearance="outline" subscriptSizing="dynamic" class="filter-field">
+    <mat-label>Filter by city</mat-label>
+    <input matInput [(ngModel)]="city" (keyup.enter)="load()" placeholder="e.g. London" />
+  </mat-form-field>
+  <button mat-stroked-button (click)="load()">Filter</button>
 </div>
 
-@if (loading()) { <p class="muted">Loading…</p> }
+@if (loading()) {
+  <div class="flex justify-center p-8"><mat-spinner diameter="40" /></div>
+}
 @if (error()) { <p class="error">{{ error() }}</p> }
 
-<div class="grid fx-stagger">
+<div class="grid gap-4 fx-stagger" style="grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));">
   @for (p of properties(); track p.id) {
-    <div class="card">
-      <div class="row">
-        <strong>{{ p.title }}</strong>
-        <span class="spacer"></span>
-        <span class="badge {{ p.status.toLowerCase() }}">{{ p.status }}</span>
-      </div>
-      <p class="muted address">{{ p.address }}, {{ p.city }}</p>
-      @if (p.description) { <p class="description">{{ p.description }}</p> }
-      <div class="row price-row">
-        <strong>{{ p.price | currency:'USD':'symbol':'1.0-0' }}</strong>
-        <span class="spacer"></span>
-        <span class="muted owner">Listed by {{ p.ownerName }}</span>
-      </div>
+    <mat-card>
+      <mat-card-header>
+        <mat-card-title class="text-base">{{ p.title }}</mat-card-title>
+        <span class="flex-1"></span>
+        <mat-chip [class]="'status-' + p.status.toLowerCase()" highlighted>{{ p.status }}</mat-chip>
+      </mat-card-header>
+      <mat-card-content>
+        <p class="muted my-2">{{ p.address }}, {{ p.city }}</p>
+        @if (p.description) { <p class="text-sm">{{ p.description }}</p> }
+        <div class="flex items-center mt-2">
+          <strong>{{ p.price | currency:'USD':'symbol':'1.0-0' }}</strong>
+          <span class="flex-1"></span>
+          <span class="muted text-xs">Listed by {{ p.ownerName }}</span>
+        </div>
+      </mat-card-content>
       @if (canBuy() && p.status === 'Available') {
-        <button class="btn small buy-btn" (click)="startTransaction(p)">
-          Start transaction
-        </button>
+        <mat-card-actions>
+          <button mat-flat-button color="primary" (click)="startTransaction(p)">Start transaction</button>
+        </mat-card-actions>
       }
-    </div>
+    </mat-card>
   } @empty {
     <p class="muted">No properties found.</p>
   }

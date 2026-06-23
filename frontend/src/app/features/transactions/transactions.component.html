@@ -1,29 +1,58 @@
 <h2>Transactions</h2>
 
-@if (loading()) { <p class="muted">Loading…</p> }
+@if (loading()) {
+  <div class="flex justify-center p-8"><mat-spinner diameter="40" /></div>
+}
 @if (error()) { <p class="error">{{ error() }}</p> }
 
-<div class="card table-card">
-  <table>
-    <thead>
-      <tr>
-        <th>Reference</th><th>Property</th><th>Buyer</th><th>Amount</th><th>Stage</th><th>Created</th><th></th>
-      </tr>
-    </thead>
-    <tbody class="fx-stagger">
-      @for (t of transactions(); track t.id) {
-        <tr>
-          <td><code>{{ t.referenceCode }}</code></td>
-          <td>{{ t.propertyTitle }}</td>
-          <td>{{ t.buyerName }}</td>
-          <td>{{ t.amount | currency:'USD':'symbol':'1.0-0' }}</td>
-          <td><span class="badge {{ t.stage.toLowerCase() }}">{{ t.stage }}</span></td>
-          <td class="muted">{{ t.createdAt | date:'mediumDate' }}</td>
-          <td><a [routerLink]="['/transactions', t.id]" class="btn small secondary">View</a></td>
-        </tr>
-      } @empty {
-        <tr><td colspan="7" class="muted empty-cell">No transactions yet.</td></tr>
-      }
-    </tbody>
-  </table>
-</div>
+@if (!loading()) {
+  <mat-card class="p-0 overflow-hidden">
+    <table mat-table [dataSource]="transactions()" class="w-full">
+      <ng-container matColumnDef="reference">
+        <th mat-header-cell *matHeaderCellDef>Reference</th>
+        <td mat-cell *matCellDef="let t"><code>{{ t.referenceCode }}</code></td>
+      </ng-container>
+
+      <ng-container matColumnDef="property">
+        <th mat-header-cell *matHeaderCellDef>Property</th>
+        <td mat-cell *matCellDef="let t">{{ t.propertyTitle }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="buyer">
+        <th mat-header-cell *matHeaderCellDef>Buyer</th>
+        <td mat-cell *matCellDef="let t">{{ t.buyerName }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="amount">
+        <th mat-header-cell *matHeaderCellDef>Amount</th>
+        <td mat-cell *matCellDef="let t">{{ t.amount | currency:'USD':'symbol':'1.0-0' }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="stage">
+        <th mat-header-cell *matHeaderCellDef>Stage</th>
+        <td mat-cell *matCellDef="let t">
+          <mat-chip [class]="'stage-' + t.stage.toLowerCase()" highlighted>{{ t.stage }}</mat-chip>
+        </td>
+      </ng-container>
+
+      <ng-container matColumnDef="created">
+        <th mat-header-cell *matHeaderCellDef>Created</th>
+        <td mat-cell *matCellDef="let t" class="muted">{{ t.createdAt | date:'mediumDate' }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="actions">
+        <th mat-header-cell *matHeaderCellDef></th>
+        <td mat-cell *matCellDef="let t">
+          <a mat-stroked-button [routerLink]="['/transactions', t.id]">View</a>
+        </td>
+      </ng-container>
+
+      <tr mat-header-row *matHeaderRowDef="columns"></tr>
+      <tr mat-row *matRowDef="let row; columns: columns"></tr>
+    </table>
+
+    @if (!transactions().length) {
+      <p class="muted p-4">No transactions yet.</p>
+    }
+  </mat-card>
+}

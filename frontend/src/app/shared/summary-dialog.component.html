@@ -1,0 +1,12 @@
+<h2 mat-dialog-title>🤖 AI Transaction Summary</h2>
+<mat-dialog-content>
+  <p class="mb-3">{{ summary.summary }}</p>
+  <strong class="text-sm">Key insights</strong>
+  <ul class="my-2 pl-5 list-disc">
+    @for (i of summary.keyInsights; track $index) { <li>{{ i }}</li> }
+  </ul>
+  <span class="muted text-xs">Provider: {{ summary.provider }}</span>
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+  <button mat-button mat-dialog-close>Close</button>
+</mat-dialog-actions>

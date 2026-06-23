@@ -1,22 +1,22 @@
-<header class="app-header">
-  <div class="container row app-header-bar">
-    <strong class="brand">🏢 Settlement Platform</strong>
-    <nav class="row app-nav">
-      <a routerLink="/properties" routerLinkActive="active">Properties</a>
-      @if (auth.isAuthenticated()) {
-        <a routerLink="/transactions" routerLinkActive="active">Transactions</a>
-      }
-    </nav>
-    <span class="spacer"></span>
+<mat-toolbar color="primary" class="app-toolbar">
+  <span class="brand">🏢 Settlement Platform</span>
+  <nav class="ml-6 flex gap-2">
+    <a mat-button routerLink="/properties" routerLinkActive="active-link">Properties</a>
     @if (auth.isAuthenticated()) {
-      <span class="muted">{{ auth.user()?.fullName }} · <span class="badge">{{ auth.user()?.role }}</span></span>
-      <button class="btn small secondary" (click)="logout()">Logout</button>
-    } @else {
-      <a routerLink="/login" class="btn small">Sign in</a>
+      <a mat-button routerLink="/transactions" routerLinkActive="active-link">Transactions</a>
     }
-  </div>
-</header>
+  </nav>
+  <span class="flex-1"></span>
+  @if (auth.isAuthenticated()) {
+    <span class="muted text-sm mr-3">
+      {{ auth.user()?.fullName }} · {{ auth.user()?.role }}
+    </span>
+    <button mat-stroked-button (click)="logout()">Logout</button>
+  } @else {
+    <a mat-flat-button color="accent" routerLink="/login">Sign in</a>
+  }
+</mat-toolbar>
+
 <main class="container">
   <router-outlet />
 </main>
-<app-toast />

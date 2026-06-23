@@ -1,14 +1,11 @@
 .auth-card {
-  max-width: 420px;
+  max-width: 440px;
   margin: 2rem auto;
 }
 
-.flush-top {
-  margin-top: 0;
-}
-
-.form-actions {
-  margin-top: 1rem;
+/* Make form fields span the card width */
+.auth-card mat-form-field {
+  width: 100%;
 }
 
 .demo-accounts {

@@ -1,7 +1,10 @@
-.table-card {
-  padding: 0;
+table {
+  width: 100%;
 }
 
-.empty-cell {
-  padding: 1rem;
+/* Lifecycle stage chip colors */
+.stage-draft, .stage-verification, .stage-payment, .stage-settlement {
+  --mdc-chip-elevated-container-color: #78350f;
 }
+.stage-completed { --mdc-chip-elevated-container-color: #14532d; }
+.stage-cancelled { --mdc-chip-elevated-container-color: #7f1d1d; }

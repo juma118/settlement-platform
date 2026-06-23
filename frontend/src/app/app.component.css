@@ -1,18 +1,15 @@
-.app-header {
-  background: var(--surface);
-  border-bottom: 1px solid var(--border);
-}
-
-.app-header-bar {
-  padding-top: 0.9rem;
-  padding-bottom: 0.9rem;
+.app-toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
 }
 
 .brand {
   font-size: 1.05rem;
+  font-weight: 600;
 }
 
-.app-nav {
-  gap: 0.75rem;
-  margin-left: 1.5rem;
+.active-link {
+  font-weight: 600;
+  text-decoration: underline;
 }
